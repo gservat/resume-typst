@@ -1,0 +1,106 @@
+#set page(
+  paper: "a4",
+  margin: (x: 1.8cm, y: 1.8cm),
+)
+#set text(font: "Helvetica", size: 10pt)
+#set par(leading: 0.55em)
+
+#let section(title) = {
+  v(0.9em)
+  text(weight: "bold", size: 11pt, upper(title))
+  v(-0.35em)
+  line(length: 100%, stroke: 0.5pt)
+  v(0.15em)
+}
+
+#align(center)[
+  #text(size: 20pt, weight: "bold")[{{ name | default("Your Name") }}]
+  #v(0.25em)
+  #text(size: 10pt)[{{ headline | default("Role or headline") }}]
+  #v(0.3em)
+  #text(size: 9pt)[
+    {% if location %}{{ location }}{% endif %}
+    {% if email %}{% if location %} | {% endif %}#link("mailto:{{ email }}")[{{ email | replace("@", "\\@") }}]{% endif %}
+    {% if phone %}{% if location or email %} | {% endif %}{{ phone }}{% endif %}
+    {% if social_networks %}
+    {% for sn in social_networks %}
+    {% if location or email or phone or not loop.first %} | {% endif %}
+    {% if sn.url %}#link("{{ sn.url }}")[{{ sn.network }}]{% else %}{{ sn.network }}: {{ sn.username }}{% endif %}
+    {% endfor %}
+    {% endif %}
+  ]
+]
+
+{% if sections.summary %}
+#section("Summary")
+{% for paragraph in sections.summary %}
+#par[{{ paragraph | md_inline }}]
+{% if not loop.last %}#v(0.25em){% endif %}
+{% endfor %}
+{% endif %}
+
+{% if sections.core_technologies %}
+#section("Skills")
+{% for group in sections.core_technologies["items"] %}
+#text(weight: "bold")[{{ group.label }}:] {{ group["items"] | join(", ") }}
+{% if not loop.last %}#linebreak(){% endif %}
+{% endfor %}
+{% endif %}
+
+{% if sections.work_experience %}
+#section("Experience")
+{% for job in sections.work_experience %}
+{% set roles = job.roles if job.roles else [job] %}
+#text(weight: "bold")[{{ job.company | default(roles[0].company) }}]
+{% if job.location %} #h(0.5em) #text(size: 9pt)[{{ job.location }}]{% endif %}
+{% for role in roles %}
+#grid(
+  columns: (1fr, auto),
+  [{{ role.position }}],
+  [#text(size: 9pt)[{% if role.start_date %}{{ role.start_date | format_date }}{% endif %}{% if role.end_date %} - {{ role.end_date | format_date }}{% endif %}]]
+)
+{% if role.summary %}
+#par[{{ role.summary | md_inline }}]
+{% endif %}
+{% if role.highlights %}
+#list(
+  indent: 1em,
+  {% for highlight in role.highlights %}
+  [{{ highlight | md_inline }}],
+  {% endfor %}
+)
+{% endif %}
+{% endfor %}
+{% if not loop.last %}#v(0.6em){% endif %}
+{% endfor %}
+{% endif %}
+
+{% if sections.projects %}
+#section("Projects")
+{% for project in sections.projects %}
+#text(weight: "bold")[{{ project.name }}]
+{% if project.summary %}#par[{{ project.summary | md_inline }}]{% endif %}
+{% if project.highlights %}
+#list(
+  indent: 1em,
+  {% for highlight in project.highlights %}
+  [{{ highlight | md_inline }}],
+  {% endfor %}
+)
+{% endif %}
+{% if not loop.last %}#v(0.45em){% endif %}
+{% endfor %}
+{% endif %}
+
+{% if sections.education %}
+#section("Education")
+{% for edu in sections.education %}
+#grid(
+  columns: (1fr, auto),
+  [#text(weight: "bold")[{{ edu.institution }}]{% if edu.degree %}, {{ edu.degree }}{% endif %}{% if edu.area %} in {{ edu.area }}{% endif %}],
+  [#text(size: 9pt)[{% if edu.start_date %}{{ edu.start_date | format_date }}{% endif %}{% if edu.end_date %} - {{ edu.end_date | format_date }}{% endif %}]]
+)
+{% if edu.summary %}#par[{{ edu.summary | md_inline }}]{% endif %}
+{% if not loop.last %}#v(0.35em){% endif %}
+{% endfor %}
+{% endif %}
