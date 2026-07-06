@@ -13,6 +13,7 @@ from jinja2 import Environment, FileSystemLoader
 HERE = Path(__file__).parent
 LOCAL_TEMPLATE_FILE = "resume.typ.j2"
 EXAMPLE_TEMPLATE_FILE = "resume.example.typ.j2"
+EXAMPLE_YAML_FILE = "resume.example.yaml"
 OUTPUT_TYP = HERE / "resume.typ"
 OUTPUT_PDF = HERE / "resume.pdf"
 
@@ -21,7 +22,12 @@ def find_yaml_file() -> Path:
     if len(sys.argv) > 1:
         return Path(sys.argv[1])
 
-    candidates = sorted(HERE.glob("*.yaml")) + sorted(HERE.glob("*.yml"))
+    example_yaml = HERE / EXAMPLE_YAML_FILE
+    candidates = [
+        candidate
+        for candidate in sorted(HERE.glob("*.yaml")) + sorted(HERE.glob("*.yml"))
+        if candidate != example_yaml
+    ]
     for candidate in candidates:
         try:
             with candidate.open() as f:
@@ -31,8 +37,11 @@ def find_yaml_file() -> Path:
         if isinstance(data, dict) and data.get("name"):
             return candidate
 
+    if example_yaml.exists():
+        return example_yaml
+
     if not candidates:
-        print("No resume YAML file found. Pass one explicitly, for example:")
+        print("No resume YAML file found. Add one or pass it explicitly, for example:")
         print("  python render.py path/to/resume.yaml")
         sys.exit(1)
 

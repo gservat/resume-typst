@@ -1,6 +1,7 @@
 # Private resume data
 *.yaml
 *.yml
+!resume.example.yaml
 
 # Generated resume artifacts
 resume.typ.j2

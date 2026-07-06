@@ -34,13 +34,19 @@ pip install -r requirements.txt
 
 ## Add Your Resume Data
 
-Create a local YAML file with your resume data, for example:
+This repo includes `resume.example.yaml` so it can render immediately after
+setup.
+
+When you are ready to use your own data, copy the example or add another local
+YAML file:
 
 ```sh
-cp path/to/your/resume.yaml resume.yaml
+cp resume.example.yaml resume.yaml
 ```
 
-YAML files are ignored by Git, so your resume content stays local.
+Edit `resume.yaml` with your own resume content. Local YAML files are ignored by
+Git, so your resume content stays local. The committed `resume.example.yaml` is
+only sample data.
 
 ## Customize the Template
 
@@ -54,17 +60,20 @@ Edit `resume.typ.j2` to change the layout, sections, colors, fonts, or Typst
 markup. Your local `resume.typ.j2` is ignored by Git, so you can make the resume
 look however you want without publishing that design.
 
-If `resume.typ.j2` does not exist, the renderer falls back to
-`resume.example.typ.j2`.
+The renderer uses your local `resume.typ.j2` when it exists. If it does not, it
+falls back to the committed `resume.example.typ.j2`.
 
 ## Render
 
-By default, the renderer scans `.yaml` and `.yml` files in the project directory
-and uses the first one with a top-level `name` field:
+By default, the renderer scans local `.yaml` and `.yml` files in the project
+directory and uses the first one with a top-level `name` field:
 
 ```sh
 python render.py
 ```
+
+If no local resume YAML is found, it falls back to `resume.example.yaml`, so a
+fresh checkout can render the example resume immediately.
 
 To render a specific YAML file, pass it explicitly:
 

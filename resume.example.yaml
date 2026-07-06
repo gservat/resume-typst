@@ -1,0 +1,102 @@
+name: Alex Morgan
+headline: Platform Engineer
+location: Remote
+email: alex@example.com
+photo:
+phone: "+1 555 0100"
+website: https://example.com
+social_networks:
+  - network: LinkedIn
+    username: alexmorgan
+    url: https://linkedin.com/in/alexmorgan
+  - network: GitHub
+    username: alexmorgan
+    url: https://github.com/alexmorgan
+custom_connections: []
+theme:
+  heading_color: "#2b6cb0"
+  name_color: "#2b6cb0"
+  link_color: "#2b6cb0"
+sections:
+  summary:
+    - Platform engineer with experience building reliable cloud infrastructure,
+      developer tooling, CI/CD systems, and automation for product engineering teams.
+    - Comfortable working across distributed teams, improving operational workflows,
+      and turning repeatable manual tasks into self-service platform capabilities.
+  core_technologies:
+    columns: 3
+    items:
+      - label: Containers
+        items: [Kubernetes, Docker, Helm]
+      - label: Infrastructure
+        items: [Terraform, Ansible, Linux]
+      - label: CI/CD
+        items: [GitHub Actions, GitLab CI, Argo CD]
+      - label: Cloud
+        items: [AWS, GCP]
+      - label: Observability
+        items: [Prometheus, Grafana, OpenTelemetry]
+      - label: Languages
+        items: [Python, Go, Bash]
+  work_experience:
+    - company: ExampleCloud
+      position: Senior Platform Engineer
+      start_date: 2021-03
+      end_date: present
+      location: Remote
+      tech_stack: Kubernetes, Terraform, AWS, GitHub Actions, Prometheus, Grafana, Python.
+      summary: >-
+        Built and operated internal platform services that helped product teams
+        deploy, observe, and manage cloud-native applications with less manual toil.
+      highlights:
+        - Created reusable infrastructure modules that standardized service deployments across multiple teams
+        - Improved deployment reliability by introducing automated checks, dashboards, and rollback workflows
+        - Partnered with developers to document common platform workflows and reduce support requests
+    - company: Northstar Software
+      location: New York, NY
+      tech_stack: Linux, Docker, Terraform, Jenkins, Python, PostgreSQL.
+      roles:
+        - position: Platform Engineer
+          start_date: 2019-01
+          end_date: 2021-03
+          summary: >-
+            Supported shared engineering infrastructure and improved the release
+            process for several customer-facing services.
+          highlights:
+            - Migrated build pipelines from long-lived workers to containerized jobs
+            - Added service-level alerts and runbooks for production applications
+        - position: Systems Engineer
+          start_date: 2017-06
+          end_date: 2019-01
+          summary: >-
+            Maintained Linux systems, deployment automation, and monitoring for
+            internal engineering environments.
+          highlights:
+            - Automated common maintenance tasks with Python and shell scripts
+            - Helped maintain configuration management for development and staging systems
+  earlier_experience:
+    - position: Technical Support Engineer
+      company: BrightApps
+      date: Jan 2015 - May 2017
+      summary: >-
+        Helped customers troubleshoot application and infrastructure issues while
+        contributing fixes to internal support tooling.
+      highlights:
+        - Wrote operational documentation for recurring incidents
+        - Built small automation scripts to speed up diagnostics and reporting
+  projects:
+    - name: Deployment Scorecards
+      summary: >-
+        A small internal dashboard that surfaced release health, failed checks,
+        and ownership metadata for services.
+      highlights:
+        - Combined CI/CD events and observability data into a single release view
+        - Used Markdown links like [project docs](https://example.com) in highlights
+  education:
+    - institution: Example University
+      degree: Bachelor of Science
+      area: Computer Science
+      start_date: 2011
+      end_date: 2015
+      location: Boston, MA
+      summary: Graduated with coursework in operating systems, networks, and distributed systems.
